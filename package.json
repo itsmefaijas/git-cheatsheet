@@ -1,0 +1,1 @@
+{ "name": "git-cheatsheet", "version": "1.0.0", "private": true, "description": "Task-based Git cheat sheet with risk labels and placeholders", "scripts": { "test": "node --test" }, "author": "Faijas Thacharakkal", "license": "MIT" }

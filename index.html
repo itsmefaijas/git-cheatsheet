@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Git Cheat Sheet — find the command for what you want to do</title>
+<meta name="description" content="Search Git commands by task: undo a commit, rename a branch, recover lost work, update a fork. Fill in your own branch and file names, see how risky each command is, and copy it.">
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="top"><h1>Git Cheat Sheet</h1><p>Search by what you want to do, copy the exact command</p></header>
+<main>
+<section class="card">
+  <input id="q" type="search" placeholder="e.g. undo commit, rename branch, recover" aria-label="Search tasks" autofocus>
+  <div class="row cats" id="cats"></div>
+  <details><summary>Fill in your names (branch, file, message…)</summary><div class="vars" id="vars"></div></details>
+  <p class="note"><span class="lvl safe">safe</span> nothing is lost · <span class="lvl careful">careful</span> rewrites history or files · <span class="lvl danger">danger</span> can delete work</p>
+  <p class="note" id="count" aria-live="polite"></p>
+</section>
+<section id="list"></section>
+</main>
+<footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/git-cheatsheet">Source on GitHub</a> · MIT</footer>
+<script src="gitdata.js"></script><script src="app.js"></script>
+</body></html>
