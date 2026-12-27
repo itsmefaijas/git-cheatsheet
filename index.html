@@ -15,14 +15,57 @@
 <body>
 <header class="top"><h1>Git Cheat Sheet</h1><p>Search by what you want to do, copy the exact command</p></header>
 <main>
+<nav class="row tabs" id="tabs" aria-label="Tools">
+  <button type="button" data-tab="recipes" aria-pressed="true">Recipes</button>
+  <button type="button" data-tab="explain">Explain a command</button>
+  <button type="button" data-tab="commit">Commit message</button>
+  <button type="button" data-tab="ignore">.gitignore</button>
+  <button type="button" data-tab="alias">Aliases</button>
+</nav>
+<div data-panel="recipes">
 <section class="card">
   <input id="q" type="search" placeholder="e.g. undo commit, rename branch, recover" aria-label="Search tasks" autofocus>
   <div class="row cats" id="cats"></div>
   <details><summary>Fill in your names (branch, file, message…)</summary><div class="vars" id="vars"></div></details>
   <p class="note"><span class="lvl safe">safe</span> nothing is lost · <span class="lvl careful">careful</span> rewrites history or files · <span class="lvl danger">danger</span> can delete work</p>
+  <div class="row"><label class="field"><span><input id="starOnly" type="checkbox"> Starred only</span></label><button id="printBtn" type="button">Print these</button></div>
   <p class="note" id="count" aria-live="polite"></p>
 </section>
 <section id="list"></section>
+</div>
+<section class="card" data-panel="explain" hidden>
+  <h2>What does this command do?</h2>
+  <input id="cmdIn" spellcheck="false" placeholder="git reset --hard HEAD~1" aria-label="Git command">
+  <div id="cmdOut" aria-live="polite"></div>
+</section>
+<section class="card" data-panel="commit" hidden>
+  <h2>Commit message builder</h2>
+  <div class="row">
+    <label class="field">Type<select id="ctype"></select></label>
+    <label class="field">Scope (optional)<input id="cscope" placeholder="auth"></label>
+    <label class="field">Issue (optional)<input id="cissue" placeholder="12"></label>
+  </div>
+  <label class="field">What changed<input id="csubject" placeholder="add Google sign-in" maxlength="100"></label>
+  <label class="field">Why (optional)<textarea id="cbody"></textarea></label>
+  <label class="field"><span><input id="cbreak" type="checkbox"> Breaking change</span></label>
+  <label class="field" id="cbreakWrap" hidden>What breaks<input id="cbreakNote"></label>
+  <pre id="cmsg"></pre><ul class="warn" id="clint"></ul>
+  <div class="row"><button class="primary" id="copyMsg" type="button">Copy message</button><button id="copyCommit" type="button">Copy git commit command</button></div>
+  <details><summary>Check a message you already wrote</summary><textarea id="lintIn"></textarea><ul class="warn" id="lintOut"></ul></details>
+</section>
+<section class="card" data-panel="ignore" hidden>
+  <h2>.gitignore maker</h2>
+  <div class="chips" id="ignPicks"></div>
+  <pre id="ignOut"></pre>
+  <div class="row"><button class="primary" id="copyIgn" type="button">Copy</button><button id="dlIgn" type="button">Download .gitignore</button></div>
+  <p class="note">Already committed a file you now ignore? Run <code>git rm --cached &lt;file&gt;</code> once.</p>
+</section>
+<section class="card" data-panel="alias" hidden>
+  <h2>Handy shortcuts</h2>
+  <p class="note">Tick the ones you want, then paste the commands in a terminal once.</p>
+  <div id="aliasList"></div>
+  <pre id="aliasOut"></pre><button class="primary" id="copyAlias" type="button">Copy commands</button>
+</section>
 </main>
 <footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/git-cheatsheet">Source on GitHub</a> · MIT · <a href="https://github.com/itsmefaijas">More projects</a></footer>
 <script src="gitdata.js"></script><script src="app.js"></script>
