@@ -28,4 +28,4 @@ Open `index.html`. Tests: `node --test` (needs git installed).
 
 ## License
 
-MIT © Faijas Thacharakkal
+MIT © Faijas · AutoTechServe
